@@ -6,10 +6,10 @@ import os
 import json
 import uuid
 from datetime import datetime
-import .env
+from pathlib import Path
+from dotenv import load_dotenv
 
-
-
+load_dotenv(dotenv_path=Path(__file__).parent / ".env", override=True)
 ARQUIVO_HISTORICO = "historico_chats.json"
 
 def carregar_todos_chats():
@@ -46,8 +46,8 @@ div[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
 """, unsafe_allow_html=True)
 
 # --- SUAS CHAVES DE API ---
-CHAVE_GEMINI = env.GEMINI_API_KEY
-CHAVE_GROQ = env.GROQ_API_KEY
+CHAVE_GEMINI = os.getenv("CHAVE_GEMINI")
+CHAVE_GROQ = os.getenv("CHAVE_GROQ")
 
 if "todos_chats" not in st.session_state:
     st.session_state["todos_chats"] = carregar_todos_chats()
